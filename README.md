@@ -12,7 +12,14 @@ These talks are never skipped by themselves, but you can fast-forward them:
 - **Talks that do more than show text**, such as asking a question or giving you an item.
 - **Talks with villagers who don't open a menu**, or can't open it yet.
 
-The first release, [v1](https://github.com/Aboliax/MHGU_Recomp_Dialog_Skip/releases/tag/v1), is a simpler version that only skips small talk at quest counters.
+## Versions
+
+| Release | What it does |
+|---|---|
+| [v2](https://github.com/Aboliax/MHGU_Recomp_Dialog_Skip/releases/tag/v2) | Everything described here |
+| [v1](https://github.com/Aboliax/MHGU_Recomp_Dialog_Skip/releases/tag/v1) | Only skips small talk at quest counters |
+
+Install only one of them. v2 replaces v1.
 
 ## What you need
 
@@ -28,17 +35,15 @@ Your *game folder* is the one with `mhgurecomp.exe` in it. Close the game first.
 1. Get `MHGU-Dialog-Skip-Fast-Forward.zip` from [Releases](https://github.com/Aboliax/MHGU_Recomp_Dialog_Skip/releases/latest), or build it yourself (see below), and unpack it into your game folder. You should end up with `mods\dialog-skip\romfs\nativeNX\plugins\dialog_skip.nro`.
 2. If you have a `mods\load_order.txt`, add a line `dialog-skip` to it. Only listed mods load when that file exists. If you don't have one, there is nothing to do.
 
-It replaces v1, so install only one of the two.
-
 The mod has no menu. It is on while it is installed. To uninstall, delete `mods\dialog-skip` and take its line out of `load_order.txt`.
 
 ## Is it working?
 
-The game's `log.txt` should have the line `[dialogskip] v1.1 fast-forward loaded`. Each talk with a villager adds a line that says whether it was skipped.
+The game's `log.txt` should have the line `[dialogskip] v1.1 fast-forward loaded` (v2 still calls itself v1.1 there). Each talk with a villager adds a line that says whether it was skipped.
 
 ## Build it yourself
 
-You need Python 3 and Zig from pip:
+Get the source from the `main` branch. The "Source code" files on the v2 release still hold the v1 code. You need Python 3 and Zig from pip:
 
 ```
 pip install ziglang

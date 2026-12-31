@@ -34,7 +34,7 @@ static int ok(u32 a, u32 n) {
 #define NPC_FACILITY  0x16C4   // u16, opened after the talk: 0 = Quest Counter, 0x17 = none
 #define NPC_CATEGORY  0x16E8   // u16, picked when the state turns 3: 2..0xB priority talk, 0xC chatter, 0x12 farewell
 #define NPC_ENTRY     0x1850   // u16, first entry of the running script
-#define FAC_NONE      0x17
+#define OPENS_MENU(f) ((f) <= 0x16 && (f) != 0xC)   // the values the game opens something for; 0xC and 0x17 just end the talk
 #define CAT_FAREWELL  0x12
 #define ST_SCRIPT     3        // a script starts
 #define ST_DONE       6        // the script has ended: the game marks it as read, picks the next one or opens the facility
@@ -68,13 +68,13 @@ static u32 talk_hook(u32 npc, u32 a1, u32 a2, u32 a3) {
     u32 r = ((fn_upd)g_orig_talk)(npc, a1, a2, a3);
     if (!npc || U8(npc, NPC_STATE) != ST_SCRIPT || s0 == ST_SCRIPT) return r;
     u32 cat = U16(npc, NPC_CATEGORY), fac = U16(npc, NPC_FACILITY), id = U16(npc, NPC_ID);
-    if (fac != FAC_NONE && !menu_id(id) && g_menu_n < 64) g_menu_ids[g_menu_n++] = (u16)id;
+    if (OPENS_MENU(fac) && !menu_id(id) && g_menu_n < 64) g_menu_ids[g_menu_n++] = (u16)id;
     // After the menu closes there is no facility any more, only lines like the goodbye or "quest accepted" (0x10, 0x12..0x18).
-    int after = fac == FAC_NONE && menu_id(id) && (cat == 0x10 || (cat >= CAT_FAREWELL && cat <= 0x18));
+    int after = !OPENS_MENU(fac) && menu_id(id) && (cat == 0x10 || (cat >= CAT_FAREWELL && cat <= 0x18));
     u32 first = 0;
     const char *what;
     if (cat >= 2 && cat <= 0xB) what = "priority talk: plays";
-    else if (fac == FAC_NONE && !after) what = "no menu: plays";
+    else if (!OPENS_MENU(fac) && !after) what = "no menu: plays";
     else if (!plain_text(npc, cat, &first)) what = "more than text: plays";
     else { U16(npc, NPC_ENTRY) = (u16)first; U8(npc, NPC_STATE) = ST_DONE; what = "skipped"; }
     if (g_logged < 300) {

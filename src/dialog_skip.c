@@ -42,8 +42,10 @@ static void *g_orig_talk;
 
 // The script of the category just picked: slot = s16 [npc + 0x17EA + 2 * category], first entry = u16 [npc + 0x170C +
 // 4 * slot]; entries through OFF_SCRIPT_ENTRY(npc + 0x16EC, index), type u8 at +8. Type 1 is a line of text, type 2 the
-// last line; every other type does more (3, 4, 14, 15 ask for a choice).
-// Returns 1 if the script is nothing but text, with the index of its first entry in *first.
+// last line; every other type does more (3, 4, 14, 15 ask for a choice). u16 at +0x20 is what the entry does when the
+// script ends: 3 = no menu this time (the Palico armory before the first Palico is hired says so). u16 at +0x24: 1 = it
+// gives the player something.
+// Returns 1 if the script is nothing but text on the way to a menu, with the index of its first entry in *first.
 #define OFF_SCRIPT_ENTRY 0x2481CCu
 typedef u32 (*fn_ent)(u32, u32);
 static int plain_text(u32 npc, u32 cat, u32 *first) {
@@ -53,7 +55,8 @@ static int plain_text(u32 npc, u32 cat, u32 *first) {
     u32 base = *first = U16(npc, 0x170C + 4 * (u32)slot);
     for (u32 i = 0; i < 64; i++) {
         u32 e = ((fn_ent)(T + OFF_SCRIPT_ENTRY))(npc + 0x16EC, base + i);
-        if (!e || !ok(e, 12)) return 0;
+        if (!e || !ok(e, 0x2A)) return 0;
+        if (U16(e, 0x20) == 3 || U16(e, 0x24) == 1) return 0;
         u32 t = U8(e, 8);
         if (t == 2) return 1;
         if (t != 1) return 0;

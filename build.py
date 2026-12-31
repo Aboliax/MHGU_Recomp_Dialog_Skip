@@ -18,6 +18,6 @@ subprocess.run([sys.executable, os.path.join(SRC, 'mknro.py'), elf, nro], check=
 dst = os.path.join(OUT, *REL.split('/'))
 os.makedirs(os.path.dirname(dst), exist_ok=True)
 shutil.copyfile(nro, dst)
-with zipfile.ZipFile(os.path.join(OUT, 'MHGU-Dialog-Skip.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(os.path.join(OUT, 'MHGU-Dialog-Skip-Fast-Forward.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
     z.write(nro, REL)
-print('out/MHGU-Dialog-Skip.zip')
+print('out/MHGU-Dialog-Skip-Fast-Forward.zip')

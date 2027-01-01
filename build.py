@@ -20,4 +20,5 @@ os.makedirs(os.path.dirname(dst), exist_ok=True)
 shutil.copyfile(nro, dst)
 with zipfile.ZipFile(os.path.join(OUT, 'MHGU-Dialog-Skip-Fast-Forward.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
     z.write(nro, REL)
+    z.write(os.path.join(ROOT, 'manifest.json'), 'mods/dialog-skip/manifest.json')
 print('out/MHGU-Dialog-Skip-Fast-Forward.zip')

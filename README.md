@@ -16,10 +16,10 @@ These talks are never skipped by themselves, but you can fast-forward them:
 
 | Release | What it does |
 |---|---|
-| [v2](https://github.com/Aboliax/MHGU_Recomp_Dialog_Skip/releases/tag/v2) | Everything described here |
+| [v2.0.0](https://github.com/Aboliax/MHGU_Recomp_Dialog_Skip/releases/tag/v2.0.0) | Everything described here. The same mod as [v2](https://github.com/Aboliax/MHGU_Recomp_Dialog_Skip/releases/tag/v2), with a `manifest.json` for mod managers |
 | [v1](https://github.com/Aboliax/MHGU_Recomp_Dialog_Skip/releases/tag/v1) | Only skips small talk at quest counters |
 
-Install only one of them. v2 replaces v1.
+Install only one of them. v2.0.0 replaces the older ones.
 
 ## What you need
 
@@ -39,11 +39,11 @@ The mod has no menu. It is on while it is installed. To uninstall, delete `mods\
 
 ## Is it working?
 
-The game's `log.txt` should have the line `[dialogskip] v1.1 fast-forward loaded` (v2 still calls itself v1.1 there). Each talk with a villager adds a line that says whether it was skipped.
+The game's `log.txt` should have the line `[dialogskip] v1.1 fast-forward loaded` (v2.0.0 still calls itself v1.1 there). Each talk with a villager adds a line that says whether it was skipped.
 
 ## Build it yourself
 
-Get the source from the `main` branch. The "Source code" files on the v2 release still hold the v1 code. You need Python 3 and Zig from pip:
+You need Python 3 and Zig from pip:
 
 ```
 pip install ziglang

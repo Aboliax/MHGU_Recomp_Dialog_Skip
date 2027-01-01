@@ -1,0 +1,12 @@
+{
+  "manifest_version": 4,
+  "id": "aboliax/dialog-skip",
+  "version": "2.0.0",
+  "name": "Dialog Skip",
+  "authors": ["Aboliax"],
+  "description": "Opens NPC menus without the small talk, and fast-forwards other talks while you hold confirm.",
+  "gamebananalink": "",
+  "github_link": "https://github.com/Aboliax/MHGU_Recomp_Dialog_Skip",
+  "category": "qol",
+  "targets": ["recomp"]
+}
